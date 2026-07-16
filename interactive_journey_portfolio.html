@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divyashree Kummathi | Web Developer & ML Engineer</title>
+  
+  <!-- Favicon using SVG Data URI with Initials "DK" and Electric Indigo Accent -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='30' fill='%2309090b'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='bold' font-size='38' fill='%236366f1'%3EDK%3C/text%3E%3C/svg%3E">
+
+  <!-- Google Fonts: Sora + IBM Plex Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Sans"', 'sans-serif'],
+            display: ['Sora', 'sans-serif'],
+          },
+          colors: {
+            indigo: {
+              500: '#6366f1',
+              600: '#4f46e5',
+              400: '#818cf8',
+              900: '#312e81',
+            },
+            cyber: {
+              bg: '#09090b',         /* Deep Zinc Black */
+              card: '#121214',       /* Dark Zinc Card */
+              border: '#202023',     /* Subtle Inner Border */
+              muted: '#9ca3af',      /* Soft Gray */
+              glow: 'rgba(99, 102, 241, 0.15)'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom Core Layout Styles -->
+  <style>
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+    }
+
+    /* Custom Scrollbar for Right Scrolling Side */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #202023;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6366f1;
+    }
+
+    /* Active navigation indicator pill glow */
+    .nav-link-active {
+      color: #ffffff !important;
+      border-color: #6366f1 !important;
+      background-color: rgba(99, 102, 241, 0.08);
+    }
+
+    /* Bento hover card glow effect */
+    .bento-card {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .bento-card:hover {
+      transform: translateY(-2px);
+      border-color: #6366f1;
+      box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.25);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Main Container: Split layout on md and larger screens -->
+  <div class="min-h-screen flex flex-col md:flex-row">
+
+    <!-- LEFT PANEL: Static Hero & Nav Dashboard (Occupies 40% width on Desktop) -->
+    <aside class="w-full md:w-[38%] lg:w-[35%] md:h-screen md:sticky md:top-0 bg-[#0c0c0e] border-b md:border-b-0 md:border-r border-cyber-border p-8 lg:p-12 flex flex-col justify-between z-30">
+      
+      <!-- Top Branding and Tagline -->
+      <div class="space-y-6">
+        <!-- Initials Badge Logo -->
+        <div class="inline-flex items-center space-x-3">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-indigo-600 to-indigo-400 flex items-center justify-center font-display font-black text-white shadow-lg shadow-indigo-500/20">
+            DK
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-white tracking-tight leading-none text-base">Divyashree Kummathi</h2>
+            <span class="text-xs text-indigo-400 font-medium">B.Tech CSE Student</span>
+          </div>
+        </div>
+
+        <!-- Big Bold Title with Sora font -->
+        <div class="pt-4 space-y-4">
+          <h1 class="text-3xl lg:text-4xl font-display font-black tracking-tight text-white leading-tight">
+            Building digital systems with <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-violet-400">code & intelligence</span>.
+          </h1>
+          <p class="text-cyber-muted text-sm leading-relaxed">
+            Passionate Web Developer specialized in interactive systems and frontend optimization, actively exploring Machine Learning pipelines to engineer smarter applications.
+          </p>
+        </div>
+
+        <!-- Desktop Navigation Dashboard Links -->
+        <nav class="hidden md:flex flex-col space-y-2 pt-8 text-sm" id="desktopNav">
+          <a href="#experience" class="nav-link border-l-2 border-transparent pl-4 py-2 text-cyber-muted hover:text-white transition-all flex items-center gap-2">
+            <i data-lucide="briefcase" class="w-4 h-4"></i> Experience
+          </a>
+          <a href="#projects" class="nav-link border-l-2 border-transparent pl-4 py-2 text-cyber-muted hover:text-white transition-all flex items-center gap-2">
+            <i data-lucide="folder-git-2" class="w-4 h-4"></i> Projects
+          </a>
+          <a href="#skills" class="nav-link border-l-2 border-transparent pl-4 py-2 text-cyber-muted hover:text-white transition-all flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4"></i> Core Skills
+          </a>
+          <a href="#coding" class="nav-link border-l-2 border-transparent pl-4 py-2 text-cyber-muted hover:text-white transition-all flex items-center gap-2">
+            <i data-lucide="terminal" class="w-4 h-4"></i> Profiles
+          </a>
+          <a href="#education" class="nav-link border-l-2 border-transparent pl-4 py-2 text-cyber-muted hover:text-white transition-all flex items-center gap-2">
+            <i data-lucide="graduation-cap" class="w-4 h-4"></i> Education
+          </a>
+          <a href="#credentials" class="nav-link border-l-2 border-transparent pl-4 py-2 text-cyber-muted hover:text-white transition-all flex items-center gap-2">
+            <i data-lucide="award" class="w-4 h-4"></i> Achievements
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom Social and Contact Metadata -->
+      <div class="pt-8 space-y-5 border-t border-cyber-border/60 mt-8 md:mt-0">
+        <div class="flex flex-col gap-2">
+          <!-- Email Contact -->
+          <a href="mailto:23r11a67c2@gcet.edu.in" class="text-xs text-cyber-muted hover:text-indigo-400 transition-colors flex items-center gap-2">
+            <i data-lucide="mail" class="w-4 h-4 text-indigo-500"></i> 23r11a67c2@gcet.edu.in
+          </a>
+          <!-- Mobile Contact -->
+          <a href="tel:7842754394" class="text-xs text-cyber-muted hover:text-indigo-400 transition-colors flex items-center gap-2">
+            <i data-lucide="phone" class="w-4 h-4 text-indigo-500"></i> +91 7842754394
+          </a>
+          <!-- Location -->
+          <span class="text-xs text-cyber-muted flex items-center gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-indigo-500"></i> Andhra Pradesh, India
+          </span>
+        </div>
+
+        <!-- Quick Social Icon Row -->
+        <div class="flex items-center gap-4">
+          <a href="https://github.com/DIVYASHREEKUMMATHI" target="_blank" class="w-8 h-8 rounded-lg bg-cyber-card border border-cyber-border flex items-center justify-center hover:border-indigo-500 hover:text-white transition-colors" title="GitHub">
+            <i data-lucide="github" class="w-4 h-4"></i>
+          </a>
+          <a href="mailto:23r11a67c2@gcet.edu.in" class="w-8 h-8 rounded-lg bg-cyber-card border border-cyber-border flex items-center justify-center hover:border-indigo-500 hover:text-white transition-colors" title="Email Direct">
+            <i data-lucide="send" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT PANEL: Smooth Scrollable Contents (Occupies 60-65% width on Desktop) -->
+    <main class="w-full md:w-[62%] lg:w-[65%] px-6 py-10 md:p-12 lg:p-16 space-y-24">
+
+      <!-- SECTION: Experience -->
+      <section id="experience" class="space-y-6 scroll-mt-12 md:scroll-mt-24">
+        <div class="flex items-center space-x-3 mb-2">
+          <span class="w-8 h-[1px] bg-indigo-500"></span>
+          <h2 class="font-display font-bold text-xs uppercase tracking-widest text-indigo-400">Experience</h2>
+        </div>
+
+        <div class="bento-card bg-cyber-card border border-cyber-border p-6 rounded-2xl relative overflow-hidden group">
+          <div class="absolute top-0 right-0 w-24 h-24 bg-indigo-500/5 rounded-full blur-2xl pointer-events-none"></div>
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <span class="px-2.5 py-1 text-[10px] font-semibold uppercase bg-indigo-500/10 text-indigo-400 rounded-md">Frontend Development</span>
+              <h3 class="text-xl font-display font-bold text-white mt-2">Web Developer Intern</h3>
+              <p class="text-sm font-medium text-indigo-400">Slash Mark</p>
+            </div>
+            <span class="text-xs text-cyber-muted font-medium sm:text-right">05/2025 - 06/2025</span>
+          </div>
+          <ul class="space-y-2.5 text-sm text-cyber-muted list-disc list-inside">
+            <li>Designed and coded responsive user-centric portfolio modules and custom product landing models.</li>
+            <li>Collaborated with standard styling structures using native JavaScript, HTML5, and utility-driven CSS.</li>
+            <li>Gained direct engineering exposure regarding responsive web breakpoints, asset optimization, and modular DOM configurations.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION: Projects (Bento Cards Layout) -->
+      <section id="projects" class="space-y-6 scroll-mt-12 md:scroll-mt-24">
+        <div class="flex items-center space-x-3">
+          <span class="w-8 h-[1px] bg-indigo-500"></span>
+          <h2 class="font-display font-bold text-xs uppercase tracking-widest text-indigo-400">Selected Work</h2>
+        </div>
+
+        <div class="grid grid-cols-1 gap-6">
+
+          <!-- Project 1: KhetBazaar (Full-width Highlight Bento Card) -->
+          <div class="bento-card bg-cyber-card border border-cyber-border p-6 rounded-2xl relative overflow-hidden group flex flex-col justify-between">
+            <div class="absolute -top-12 -right-12 w-40 h-40 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="px-2.5 py-1 text-[10px] font-semibold uppercase bg-emerald-500/10 text-emerald-400 rounded-md">Full-Stack AI Project</span>
+                <span class="text-xs text-cyber-muted font-medium">May 2026 - Jun 2026</span>
+              </div>
+              <h3 class="text-2xl font-display font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">KhetBazaar</h3>
+              <p class="text-sm text-cyber-muted leading-relaxed mb-6">
+                A smart agricultural direct-trade system bridging local farmers directly to customers. Eliminates middle-men brokers. Integrated role-based authentication layers, an automated 4-method payment mock checkout, and real-time package delivery statuses. Integrated a highly functional multilingual voice companion with Speech APIs and Anthropic Claude models.
+              </p>
+              
+              <!-- Tech Tags -->
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="px-2.5 py-1 bg-[#18181b] rounded-lg text-xs text-cyber-muted">React.js</span>
+                <span class="px-2.5 py-1 bg-[#18181b] rounded-lg text-xs text-cyber-muted">Node.js</span>
+                <span class="px-2.5 py-1 bg-[#18181b] rounded-lg text-xs text-cyber-muted">JWT</span>
+                <span class="px-2.5 py-1 bg-[#18181b] rounded-lg text-xs text-cyber-muted">Express.js</span>
+                <span class="px-2.5 py-1 bg-[#18181b] rounded-lg text-xs text-cyber-muted">Claude API</span>
+                <span class="px-2.5 py-1 bg-[#18181b] rounded-lg text-xs text-cyber-muted">Voice Synthesis</span>
+              </div>
+            </div>
+
+            <!-- Card Actions -->
+            <div class="pt-4 border-t border-cyber-border flex items-center justify-between text-xs font-bold text-white">
+              <a href="https://github.com/DIVYASHREEKUMMATHI" target="_blank" class="hover:text-indigo-400 transition-colors inline-flex items-center gap-1.5">
+                <i data-lucide="github" class="w-4 h-4"></i> View Codebase <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Project 2 & 3: Two-column grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            
+            <!-- Project 2: StyleSense -->
+            <div class="bento-card bg-cyber-card border border-cyber-border p-6 rounded-2xl relative overflow-hidden group flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-2.5 py-1 text-[10px] font-semibold uppercase bg-indigo-500/10 text-indigo-400 rounded-md">Machine Learning</span>
+                  <span class="text-xs text-cyber-muted">Jan 2026</span>
+                </div>
+                <h3 class="text-lg font-display font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">StyleSense</h3>
+                <p class="text-xs text-cyber-muted leading-relaxed mb-4">
+                  A modern recommendation application using predictive classification models to provide automated, aesthetic, personalized clothing advice mapped directly to user choices.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mb-6">
+                  <span class="px-2 py-0.5 bg-[#18181b] rounded text-[10px] text-cyber-muted">Python</span>
+                  <span class="px-2 py-0.5 bg-[#18181b] rounded text-[10px] text-cyber-muted">ML</span>
+                  <span class="px-2 py-0.5 bg-[#18181b] rounded text-[10px] text-cyber-muted">GenAI API</span>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-cyber-border">
+                <a href="https://github.com/DIVYASHREEKUMMATHI" target="_blank" class="text-xs font-bold text-white hover:text-indigo-400 transition-colors inline-flex items-center gap-1">
+                  <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Project 3: Portfolio Web Page -->
+            <div class="bento-card bg-cyber-card border border-cyber-border p-6 rounded-2xl relative overflow-hidden group flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-2.5 py-1 text-[10px] font-semibold uppercase bg-indigo-500/10 text-indigo-400 rounded-md">Responsive Web</span>
+                  <span class="text-xs text-cyber-muted">May 2025</span>
+                </div>
+                <h3 class="text-lg font-display font-bold text-white mb-2 group-hover:text-indigo-400 transition-colors">Portfolio Webpage</h3>
+                <p class="text-xs text-cyber-muted leading-relaxed mb-4">
+                  Designed a high-fidelity interactive personal portfolio showcase layout featuring modern flexbox architectures, fixed visual sticky elements, and customized media queries.
+                </p>
+                <div class="flex flex-wrap gap-1.5 mb-6">
+                  <span class="px-2 py-0.5 bg-[#18181b] rounded text-[10px] text-cyber-muted">HTML5</span>
+                  <span class="px-2 py-0.5 bg-[#18181b] rounded text-[10px] text-cyber-muted">CSS Grid</span>
+                  <span class="px-2 py-0.5 bg-[#18181b] rounded text-[10px] text-cyber-muted">Vanilla JS</span>
+                </div>
+              </div>
+              <div class="pt-3 border-t border-cyber-border">
+                <a href="https://github.com/DIVYASHREEKUMMATHI" target="_blank" class="text-xs font-bold text-white hover:text-indigo-400 transition-colors inline-flex items-center gap-1">
+                  <i data-lucide="github" class="w-3.5 h-3.5"></i> GitHub <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                </a>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: Core Skills -->
+      <section id="skills" class="space-y-6 scroll-mt-12 md:scroll-mt-24">
+        <div class="flex items-center space-x-3">
+          <span class="w-8 h-[1px] bg-indigo-500"></span>
+          <h2 class="font-display font-bold text-xs uppercase tracking-widest text-indigo-400">Technical Arsenal</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          
+          <!-- Category 1: Languages -->
+          <div class="bg-cyber-card border border-cyber-border p-5 rounded-2xl">
+            <h3 class="font-display font-bold text-white text-sm mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-indigo-500"></span> Programming
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">C</span>
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">C++</span>
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">Java</span>
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">Python</span>
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">SQL</span>
+            </div>
+          </div>
+
+          <!-- Category 2: Web Frameworks -->
+          <div class="bg-cyber-card border border-cyber-border p-5 rounded-2xl">
+            <h3 class="font-display font-bold text-white text-sm mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-violet-400"></span> Web Architecture
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">HTML5 / CSS3</span>
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">JavaScript</span>
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">React.js</span>
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">Node.js</span>
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">Spring Boot</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Tools & Analytics -->
+          <div class="bg-cyber-card border border-cyber-border p-5 rounded-2xl">
+            <h3 class="font-display font-bold text-white text-sm mb-4 flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Tools & Analysis
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">Excel</span>
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">Power BI</span>
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">Git / GitHub</span>
+              <span class="px-2.5 py-1 bg-[#18181b] border border-cyber-border/40 text-xs rounded-lg text-cyber-muted">VS Code</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: Coding Profiles -->
+      <section id="coding" class="space-y-6 scroll-mt-12 md:scroll-mt-24">
+        <div class="flex items-center space-x-3">
+          <span class="w-8 h-[1px] bg-indigo-500"></span>
+          <h2 class="font-display font-bold text-xs uppercase tracking-widest text-indigo-400">Coding Sandboxes</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <!-- GitHub Card -->
+          <a href="https://github.com/DIVYASHREEKUMMATHI" target="_blank" class="bento-card bg-cyber-card border border-cyber-border p-4 rounded-xl flex items-center gap-3.5 group">
+            <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition-transform">
+              <i data-lucide="github" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white leading-none">GitHub</div>
+              <span class="text-[10px] text-cyber-muted mt-1 inline-block">DIVYASHREEKUMMATHI</span>
+            </div>
+          </a>
+
+          <!-- LeetCode Card -->
+          <a href="https://leetcode.com/u/23R11A67C2_DS/" target="_blank" class="bento-card bg-cyber-card border border-cyber-border p-4 rounded-xl flex items-center gap-3.5 group">
+            <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition-transform">
+              <i data-lucide="code-2" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white leading-none">LeetCode</div>
+              <span class="text-[10px] text-cyber-muted mt-1 inline-block">23R11A67C2_DS</span>
+            </div>
+          </a>
+
+          <!-- CodeChef Card -->
+          <a href="https://www.codechef.com/users/kummathi_divya" target="_blank" class="bento-card bg-cyber-card border border-cyber-border p-4 rounded-xl flex items-center gap-3.5 group">
+            <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition-transform">
+              <i data-lucide="terminal" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white leading-none">CodeChef</div>
+              <span class="text-[10px] text-cyber-muted mt-1 inline-block">kummathi_divya</span>
+            </div>
+          </a>
+
+          <!-- HackerRank Card -->
+          <a href="https://www.hackerrank.com/profile/23R11A67C2_DS" target="_blank" class="bento-card bg-cyber-card border border-cyber-border p-4 rounded-xl flex items-center gap-3.5 group">
+            <div class="w-10 h-10 rounded-lg bg-indigo-500/10 flex items-center justify-center text-indigo-400 group-hover:scale-105 transition-transform">
+              <i data-lucide="award" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white leading-none">HackerRank</div>
+              <span class="text-[10px] text-cyber-muted mt-1 inline-block">23R11A67C2_DS</span>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- SECTION: Education -->
+      <section id="education" class="space-y-6 scroll-mt-12 md:scroll-mt-24">
+        <div class="flex items-center space-x-3">
+          <span class="w-8 h-[1px] bg-indigo-500"></span>
+          <h2 class="font-display font-bold text-xs uppercase tracking-widest text-indigo-400">Education</h2>
+        </div>
+
+        <div class="space-y-6">
+
+          <!-- Degree 1 -->
+          <div class="relative pl-6 border-l border-cyber-border/80">
+            <div class="absolute w-3 h-3 bg-indigo-500 rounded-full -left-[6px] top-1.5 shadow shadow-indigo-500"></div>
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1">
+              <h3 class="text-lg font-display font-bold text-white">B.Tech - Computer Science</h3>
+              <span class="text-xs text-indigo-400 font-bold">2023 - Present</span>
+            </div>
+            <p class="text-sm font-semibold text-cyber-muted mt-0.5">Geethanjali College of Engineering & Technology</p>
+            <span class="inline-flex mt-2 text-xs bg-indigo-500/10 text-indigo-400 px-2.5 py-1 rounded-md font-bold">
+              Current CGPA: 8.65 / 10
+            </span>
+          </div>
+
+          <!-- Degree 2 -->
+          <div class="relative pl-6 border-l border-cyber-border/80">
+            <div class="absolute w-3 h-3 bg-cyber-border rounded-full -left-[6px] top-1.5"></div>
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1">
+              <h3 class="text-lg font-display font-bold text-white">Intermediate (Class XII)</h3>
+              <span class="text-xs text-cyber-muted font-medium">2021 - 2023</span>
+            </div>
+            <p class="text-sm font-semibold text-cyber-muted mt-0.5">Narayana Junior College</p>
+            <span class="inline-flex mt-2 text-xs bg-[#18181b] text-cyber-muted px-2.5 py-1 rounded-md font-bold">
+              Aggregate Score: 97.6%
+            </span>
+          </div>
+
+          <!-- Degree 3 -->
+          <div class="relative pl-6 border-l border-cyber-border/80">
+            <div class="absolute w-3 h-3 bg-cyber-border rounded-full -left-[6px] top-1.5"></div>
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-1">
+              <h3 class="text-lg font-display font-bold text-white">SSC (Class X)</h3>
+              <span class="text-xs text-cyber-muted font-medium">2011 - 2021</span>
+            </div>
+            <p class="text-sm font-semibold text-cyber-muted mt-0.5">Sri Sreenivasa VN TM&EM High School</p>
+            <span class="inline-flex mt-2 text-xs bg-[#18181b] text-cyber-muted px-2.5 py-1 rounded-md font-bold">
+              Aggregate Score: 97.8%
+            </span>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- SECTION: Achievements & Credentials -->
+      <section id="credentials" class="space-y-8 scroll-mt-12 md:scroll-mt-24">
+        
+        <!-- Certificates Subsection -->
+        <div class="space-y-4">
+          <div class="flex items-center space-x-3">
+            <span class="w-8 h-[1px] bg-indigo-500"></span>
+            <h2 class="font-display font-bold text-xs uppercase tracking-widest text-indigo-400">Verifications & Certificates</h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            
+            <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border flex items-start gap-3">
+              <i data-lucide="file-check-2" class="w-5 h-5 text-indigo-500 mt-0.5 shrink-0"></i>
+              <div>
+                <h4 class="text-sm font-bold text-white">Data Analytics & Visualization</h4>
+                <p class="text-xs text-cyber-muted mt-1">Forage Job Simulation Course</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border flex items-start gap-3">
+              <i data-lucide="file-check-2" class="w-5 h-5 text-indigo-500 mt-0.5 shrink-0"></i>
+              <div>
+                <h4 class="text-sm font-bold text-white">Hashgraph Developer Certificate</h4>
+                <p class="text-xs text-cyber-muted mt-1">Foundational Smart Contract Environments</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border flex items-start gap-3">
+              <i data-lucide="file-check-2" class="w-5 h-5 text-indigo-500 mt-0.5 shrink-0"></i>
+              <div>
+                <h4 class="text-sm font-bold text-white">Blockchain Developer Bootcamp</h4>
+                <p class="text-xs text-cyber-muted mt-1">Organized by IDS Inc (05/2025 - 06/2025)</p>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border flex items-start gap-3">
+              <i data-lucide="file-check-2" class="w-5 h-5 text-indigo-500 mt-0.5 shrink-0"></i>
+              <div>
+                <h4 class="text-sm font-bold text-white">MongoDB & Red Hat verified</h4>
+                <p class="text-xs text-cyber-muted mt-1">Verified developer standards track courses</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Hackathons Subsection -->
+        <div class="space-y-4 pt-4">
+          <h3 class="font-display font-bold text-sm text-white flex items-center gap-2">
+            <i data-lucide="trophy" class="w-4 h-4 text-indigo-500"></i> Hackathons & Honor Tracks
+          </h3>
+          <div class="space-y-3">
+            <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border flex justify-between items-center gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">Smart India Hackathon (SIH) 2024</h4>
+                <p class="text-xs text-cyber-muted mt-0.5">National-level technological resolution contest</p>
+              </div>
+              <span class="text-xs text-indigo-400 font-bold shrink-0">Participant</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border flex justify-between items-center gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">GenAI Forge Hackathon 2026</h4>
+                <p class="text-xs text-cyber-muted mt-0.5">Rapid application creation utilizing Large Language Models</p>
+              </div>
+              <span class="text-xs text-indigo-400 font-bold shrink-0">Participant</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border flex justify-between items-center gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">MSME Hackathon & Virtue Innovate</h4>
+                <p class="text-xs text-cyber-muted mt-0.5">Organized by Wission Axis - focusing on small industry innovations</p>
+              </div>
+              <span class="text-xs text-indigo-400 font-bold shrink-0">Participant</span>
+            </div>
+
+            <div class="p-4 rounded-xl bg-cyber-card border border-cyber-border flex justify-between items-center gap-4">
+              <div>
+                <h4 class="text-sm font-bold text-white">Problem Solving Milestone</h4>
+                <p class="text-xs text-cyber-muted mt-0.5">Successfully solved 200+ distinct coding issues across platforms</p>
+              </div>
+              <span class="text-xs text-emerald-400 font-bold shrink-0">200+ Solved</span>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- FOOTER FOOTPRINTS -->
+      <footer class="pt-8 border-t border-cyber-border text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cyber-muted">
+        <p>© 2026 Divyashree Kummathi. All rights reserved.</p>
+        <div class="flex items-center gap-4">
+          <a href="https://github.com/DIVYASHREEKUMMATHI" target="_blank" class="hover:text-indigo-400 transition-colors">GitHub</a>
+          <a href="mailto:23r11a67c2@gcet.edu.in" class="hover:text-indigo-400 transition-colors">Contact</a>
+        </div>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <script>
+    // Lucide Icon Initializer
+    lucide.createIcons();
+
+    // INTERACTIVE NAVIGATION HOOKS: Track scrolled sections and update active left bar navigation
+    const sections = document.querySelectorAll('main > section');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', () => {
+      let current = '';
+      
+      // Calculate current active viewport area
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (pageYOffset >= (sectionTop - 300)) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      // Update pill glow layouts accordingly
+      navLinks.forEach(link => {
+        link.classList.remove('nav-link-active');
+        if (link.getAttribute('href').substring(1) === current) {
+          link.classList.add('nav-link-active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
